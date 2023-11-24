@@ -1,9 +1,12 @@
+> ⓘ This page describes how the permissions should be set on completely automated snaps. Due to our large backlog of snaps, not all snaps are completely automated yet, so not all snaps use these permission settings. If you are setting up automation for a snap, please also configure permissions as stated here, or ask a Snapcraft Administrator to setup the permissions.
+
 With advanced automation and bots setup, it's important that the repository and store permissions are set correctly. Our snaps have a large userbase, so we have a large responsibility to keep everything protected. Employing least-privileges principles is an important part of that.
 
 ## General idea
 
 * Snapcrafter Administrators have full privileges, both on GitHub and in the Snap store.
 * All other contributors should have the least amount of privileges possible to do their job efficiently and unimpeded.
+* `snapcrafters-bot` has the same permission as regular snapcrafters, but is allowed to bypass branch protection rules.
 
 This means that, once automation is setup so that regular snapcrafters can direct everything from GitHub, only the administrators need access to the store.
 
@@ -52,6 +55,45 @@ These permissions are hard to get right, and GitHub actions has already had a nu
 ## Environments
 
 The secrets used by the GitHub actions are stored in an Environment, in order to add a second layer of protection.
+
+Each repository has one environment: "Candidate Branch". This environment is locked to the `candidate` branch.
+
+![image](https://github.com/snapcrafters/.github/assets/1492981/8073d05c-af0c-4a26-a00d-3320437fa034)
+
+
+It has four secrets:
+
+* `SNAPCRAFTERS_BOT_COMMIT` is a GitHub token that has write access to Snapcrafters repositories.
+* `LP_BUILD_SECRET` is a Launchpad token that can be used to build snaps on Launchpad.
+* `SNAP_STORE_CANDIDATE` is a Snap Store token that is only allowed to push a snap to the `candidate` channel. You can generate it with the following command.
+
+  ```shell
+  SNAP_NAME=mattermost-desktop
+  snapcraft export-login --snaps=${SNAP_NAME} \
+     --acls package_access,package_push,package_update,package_release \
+     --channels candidate \
+     --expires 2024-12-07 \
+     SNAP_STORE_CANDIDATE
+  ```
+ 
+* `SNAP_STORE_STABLE` is a Snap Store token that is only allowed to promote a snap from `candidate` to the `stable` channel. You can generate it with the following command.
+
+  ```shell
+  SNAP_NAME=mattermost-desktop
+  snapcraft export-login --snaps=${SNAP_NAME} \
+    --acls package_access,package_release \
+    --channels stable \
+    --expires 2024-12-07 \
+    credentials-file
+  ```
+
+## Snap Store Collaborators
+
+Each snap should only have the Snapcraft Administrators listed as collaborators. Please contact the Administrators to get the correct email addresses.
+
+Additionally, the Snap Store should have the "Update metadata on release" flag set, so that the metadata in `snapcraft.yaml` will be the metadata in the Snap Store.
+
+![image](https://github.com/snapcrafters/.github/assets/1492981/c4d78559-6f93-48b7-a3a4-7c5b97fdb4b4)
 
 
 
