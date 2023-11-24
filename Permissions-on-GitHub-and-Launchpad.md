@@ -10,7 +10,7 @@ With advanced automation and bots setup, it's important that the repository and 
 
 This means that, once automation is setup so that regular snapcrafters can direct everything from GitHub, only the administrators need access to the store.
 
-## Collaborators and teams
+## [GitHub] Collaborators and teams
 
 Add the following users and teams to the repository. **All other users and teams should be removed.**
 
@@ -23,7 +23,7 @@ Add the following users and teams to the repository. **All other users and teams
 
 ![image](https://github.com/snapcrafters/.github/assets/1492981/0343ba09-b5c0-42ed-a18b-7d3251923127)
 
-## Branches (Branch protection rules)
+## [GitHub] Branches (Branch protection rules)
 
 Create a branch protection rule applying to all branches.
 
@@ -52,7 +52,7 @@ Permissions and security for GitHub actions and Secrets is quite difficult to ge
 
 These permissions are hard to get right, and GitHub actions has already had a number of vulnerabilities in its lifetime. We want to avoid such a vulnerability giving people access to our large userbase.
 
-## Environments
+## [GitHub] Environments
 
 The secrets used by the GitHub actions are stored in an Environment, in order to add a second layer of protection.
 
@@ -87,9 +87,9 @@ It has four secrets:
     credentials-file
   ```
 
-## Snap Store Collaborators
+## [Snap Store]
 
-Each snap should only have the Snapcraft Administrators listed as collaborators. Please contact the Administrators to get the correct email addresses.
+Each snap should only have the Snapcraft Administrators listed as Collaborators. Please contact the Administrators to get the correct email addresses.
 
 Additionally, the Snap Store should have the "Update metadata on release" flag set, so that the metadata in `snapcraft.yaml` will be the metadata in the Snap Store.
 
