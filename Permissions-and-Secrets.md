@@ -63,7 +63,12 @@ Each repository has one environment: "Candidate Branch". This environment is loc
 
 It has four secrets:
 
-* `SNAPCRAFTERS_BOT_COMMIT` is a GitHub token that has write access to Snapcrafters repositories.
+* `SNAPCRAFTERS_BOT_COMMIT` is a GitHub token for `snapcrafters-bot` that has write access to **only that** repository. You create it on GitHub in Settings > Developer settings > Fine-grained Personal Access Tokens.
+  * Name: `snapcrafters/<repo> commit`
+  * Resource owner: `snapcrafters`
+  * Repository access: "Only select repositories" > `<repo>`
+  * Permissions: Contents > "Access: Read and write".
+
 * `LP_BUILD_SECRET` is a Launchpad token that can be used to build snaps on Launchpad. You generate this by running `snapcraft remote-build` on your local machine, login using the `snapcrafters-bot` account, and copy the token with the following command.
 
   ```shell
