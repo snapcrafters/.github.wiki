@@ -94,7 +94,7 @@ It has four secrets:
     --acls package_access,package_release \
     --channels stable \
     --expires 2024-12-07 \
-    credentials-file
+    SNAP_STORE_STABLE
   ```
 
 ## [Snap Store]
