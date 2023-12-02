@@ -35,10 +35,8 @@ Set the following permissions on that rule.
     * `snapcrafters-bot`
 * :ballot_box_with_check: Restrict who can push to matchin branches
   * :ballot_box_with_check: Restrict pushed that create matching branches
-
-See the below screenshot for an example.
-
-![image](https://github.com/snapcrafters/.github/assets/1492981/42360dcf-3c15-49ed-807e-b11219dd89a5)
+  * People, teams or apps with push access
+    * `snapcrafters-bot`
 
 The reasoning behind it. Creating new branches is a common way to [steal repository secrets and gain unauthorized access](https://medium.com/cider-sec/bypassing-required-reviews-using-github-actions-6e1b29135cc7) to a repository. We locked this down specifically to prevent such attacks. We also use an Environment locked to the `candidate` branch as a second layer of defense against stealing these secrets.
 
