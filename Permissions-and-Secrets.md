@@ -6,7 +6,7 @@ With advanced automation and bots setup, it's important that the repository and 
 
 * Snapcrafter Administrators have full privileges, both on GitHub and in the Snap store.
 * All other contributors should have the least amount of privileges possible to do their job efficiently and unimpeded.
-* `snapcrafters-bot` has the same permission as regular snapcrafters, but is allowed to bypass branch protection rules.
+* `snapcrafters-bot` is allowed to bypass branch protection rules.
 
 This means that, once automation is setup so that regular snapcrafters can direct everything from GitHub, only the administrators need access to the store.
 
