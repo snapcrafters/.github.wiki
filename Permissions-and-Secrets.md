@@ -16,12 +16,13 @@ Add the following users and teams to the repository. **All other users and teams
 
 | User/Team            | Permission |
 |----------------------|------------|
-| Administrators       | Admin      |
-| Reviewers            | Write      |
-| Snapcrafters Bot     | Write      |
+| `administrators`     | Admin      |
+| `reviewers`          | Write      |
+| `snapcrafters-bot`   | Maintain   |
 
+Note: `snapcrafters-bot` needs Maintain access, otherwise it can't override branch protection for some reason.
 
-![image](https://github.com/snapcrafters/.github/assets/1492981/0343ba09-b5c0-42ed-a18b-7d3251923127)
+![image](https://github.com/snapcrafters/.github/assets/1492981/4305f30f-1bd7-495a-89e0-54308484ad1b)
 
 ## [GitHub] Branches (Branch protection rules)
 
