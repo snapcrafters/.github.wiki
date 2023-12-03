@@ -59,4 +59,4 @@ Clone your repository, download your clone locally, and start updating your snap
 There are two things you can't do yourself. Once the PR has been created, tag `@merlijn-sebrechts` to ask him the following.
 
 * To rename the main branch to `candidate`.
-* To add the required secrets needed for automation.
+* To add the [required secrets](https://github.com/snapcrafters/.github/wiki/Permissions-and-Secrets) needed for automation.
