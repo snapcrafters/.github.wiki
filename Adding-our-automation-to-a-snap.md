@@ -26,13 +26,13 @@ Clone your repository, download your clone locally, and start updating your snap
       * Get the latest non-beta signal-desktop version from **GitHub**.
 
         ```shell
-        version=$(curl -sL https://api.github.com/repos/signalapp/Signal-Desktop/releases |  jq .[].tag_name -r | grep -v beta | head -n 1 | tr -d 'v')
+        VERSION=$(curl -sL https://api.github.com/repos/signalapp/Signal-Desktop/releases |  jq .[].tag_name -r | grep -v beta | head -n 1 | tr -d 'v')
         ```
 
       * Get the latest version of dav1d from **GitLab**:
 
         ```shell
-        version=$(curl -s https://code.videolan.org/api/v4/projects/198/releases/ | jq '.[0].tag_name' -r)
+        VERSION=$(curl -s https://code.videolan.org/api/v4/projects/198/releases/ | jq '.[0].tag_name' -r)
         ```
 
       * Get the latest version of Discord from their **deb repository**.
