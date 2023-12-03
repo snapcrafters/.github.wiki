@@ -68,7 +68,7 @@ Clone your repository, download your clone locally, and start updating your snap
       * This updates the `source-tag` property of the `nv-codec-headers` part.
 
         ```shell
-        yq -i ".parts.nv-codec-headers.source-tag = \"$NV_CODEC_HEADERS_VERSION\"" snap/snapcraft.yaml
+        yq -i ".parts.nv-codec-headers.source-tag = \"$VERSION\"" snap/snapcraft.yaml
         ```
 
         > Note: using `yq` is often easier than `sed`, but it can change some whitespace in your snap.
