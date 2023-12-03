@@ -11,6 +11,8 @@ Snapcrafters has a bunch of really cool automation.
 * [`promote-to-stable.yml`](https://github.com/snapcrafters/signal-desktop/blob/candidate/.github/workflows/promote-to-stable.yml) listens to comments in the call for testing issue. It releases the snap to stable if a Snapcrafter writes a command to do so.
 * [`pull-request.yml`](https://github.com/snapcrafters/signal-desktop/blob/candidate/.github/workflows/pull-request.yml) runs every time someone creates a PR. In that case, it builds the snap and checks if it passes automated reviews.
 
+The actual common logic for these actions is in our [`ci` repository](https://github.com/snapcrafters/ci)
+
 ## How to add it to your snap
 
 ### Create a PR to add automation
