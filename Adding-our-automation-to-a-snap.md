@@ -23,16 +23,23 @@ Clone your repository, download your clone locally, and start updating your snap
 1. Most snaps can simply copy `pull-request.yml`, `release-to-candidate.yaml`, and `promote-to-stable.yml`. These workflows should work for any snap by default.
 1. The next step is to copy and update `sync-version-with-upstream.yml`. You need to update the `update-script` part of this workflow. This is a bash script that updates your snapcraft.yaml file to use the latest versions.
    1. The first step in this script is to get the latest version of the application from an online source. This can be GitHub, Gitlab, or any other website. For example:
-      * Get the latest non-beta signal-desktop version from **GitHub**.
+
+      * Get the latest non-beta signal-desktop version from a **GitHub Release**.
 
         ```shell
         VERSION=$(curl -sL https://api.github.com/repos/signalapp/Signal-Desktop/releases |  jq .[].tag_name -r | grep -v beta | head -n 1 | tr -d 'v')
         ```
 
-      * Get the latest version of dav1d from **GitLab**:
+      * Get the latest version of dav1d from a **GitLab Release**:
 
         ```shell
         VERSION=$(curl -s https://code.videolan.org/api/v4/projects/198/releases/ | jq '.[0].tag_name' -r)
+        ```
+
+      * Get the latest tag from a **Git Repository**:
+
+        ```shell
+        VERSION=$(git -c 'versionsort.suffix=-' ls-remote --refs --sort='v:refname' --heads https://git.videolan.org/git/ffmpeg.git | tail --lines=1 | cut --delimiter='/' --fields=3,4)
         ```
 
       * Get the latest version of Discord from their **deb repository**.
