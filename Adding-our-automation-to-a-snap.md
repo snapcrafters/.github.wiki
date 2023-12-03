@@ -15,7 +15,7 @@ The actual common logic for these actions is in our [`ci` repository](https://gi
 
 ## How to add it to your snap
 
-### Create a PR to add automation
+### Step 1: Create a PR to add automation
 
 Clone your repository, download your clone locally, and start updating your snap.
 
@@ -55,7 +55,7 @@ Clone your repository, download your clone locally, and start updating your snap
 
    For example [signal-desktop downloads](https://github.com/snapcrafters/signal-desktop/blob/candidate/.github/workflows/sync-version-with-upstream.yml) the upstream `packages.json` and extracts the versions of dependencies from that file.
 
-### Ask an Administrator for help
+### Step 2: Ask an Administrator for help
 
 There are two things you can't do yourself. Once the PR has been created, tag `@merlijn-sebrechts` to ask him the following.
 
