@@ -43,11 +43,21 @@ Clone your repository, download your clone locally, and start updating your snap
         VERSION=$(echo "${DEB_URL}" | cut -d'/' -f6)
         ```
 
-   1. The next step is to update the version in your `snapcraft.yaml` file.
+   1. The next step is to update the version in your `snapcraft.yaml` file. For example:
 
-      ```shell
-      sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml
-      ```
+      * This updates **the main version** of your snap.
+
+        ```shell
+        sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml
+        ```
+
+      * This updates the `source-tag` property of the `nv-codec-headers` part.
+
+        ```shell
+        yq -i ".parts.nv-codec-headers.source-tag = \"$NV_CODEC_HEADERS_VERSION\"" snap/snapcraft.yaml
+        ```
+
+        > Note: using `yq` is often easier than `sed`, but it can change some whitespace in your snap.
 
    If your `snapcraft.yaml` contains multiple libraries or dependencies with specific version, your script should gather the latest version of each one and update `snapcraft.yaml` accordingly.
 
