@@ -36,11 +36,18 @@ Clone your repository, download your clone locally, and start updating your snap
         VERSION=$(curl -s https://code.videolan.org/api/v4/projects/198/releases/ | jq '.[0].tag_name' -r)
         ```
 
-      * Get the latest tag from a **Git Repository**:
+      * Get the latest version from a **Git Branch Name**:
 
         ```shell
         VERSION=$(git -c 'versionsort.suffix=-' ls-remote --refs --sort='v:refname' --heads https://git.videolan.org/git/ffmpeg.git | tail --lines=1 | cut --delimiter='/' --fields=3,4)
         ```
+
+      * Get the latest version from a **Git Tag**:
+
+        ```shell
+        VERSION=$(git -c 'versionsort.suffix=-' ls-remote --refs --sort='v:refname' --tags https://code.videolan.org/videolan/dav1d.git | tail --lines=1 | cut --delimiter='/' --fields=3)
+        ```
+
 
       * Get the latest version of Discord from their **deb repository**.
 
