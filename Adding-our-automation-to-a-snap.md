@@ -41,7 +41,6 @@ Clone your repository, download your clone locally, and start updating your snap
         DEB_API="https://discord.com/api/download?platform=linux&format=deb"
         DEB_URL=$(curl -w "%{url_effective}\n" -I -L -s -S "${DEB_API}" -o /dev/null)
         VERSION=$(echo "${DEB_URL}" | cut -d'/' -f6)
-        sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml
         ```
 
    1. The next step is to update the version in your `snapcraft.yaml` file.
