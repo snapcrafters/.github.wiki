@@ -1,4 +1,4 @@
-Snapcrafters has a bunch of really cool automation.
+Snapcrafters has a bunch of really cool automation. This guide explains how it works and how you can add it to your (Snapcrafters) snap.
 
 ## General idea
 
