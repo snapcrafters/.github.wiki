@@ -2,7 +2,8 @@ Snapcrafters has a bunch of really cool automation. This guide explains how it w
 
 ## General idea
 
-* `snapcraft.yaml` has **hardcoded** versions of the app and upstream dependencies. This is to make our builds more reproducible. That way, we can rebuild a snap without immediately pulling in the latest version of an app. This also makes it very clear what version of an app will be built.
+* `snapcraft.yaml` explicitly states which [architectures](https://snapcraft.io/docs/architectures) it should be built on.
+* `snapcraft.yaml` has **hardcoded versions** of the app and upstream dependencies. This is to make our builds more reproducible. That way, we can rebuild a snap without immediately pulling in the latest version of an app. This also makes it very clear what version of an app will be built.
 * [`sync-version-with-upstream.yml`](https://github.com/snapcrafters/signal-desktop/blob/candidate/.github/workflows/sync-version-with-upstream.yml) periodically checks if new versions are available. If there are, it updates `snapcraft.yaml` and commits this directly to the repository. This has to be customized for each snap.
 * [`release-to-candidate.yaml`](https://github.com/snapcrafters/signal-desktop/blob/candidate/.github/workflows/release-to-candidate.yaml) runs on every commit to the `candidate` branch.
   * It builds the snap and pushes it to the `candidate` channel in the Snap Store.
