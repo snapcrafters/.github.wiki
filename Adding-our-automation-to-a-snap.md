@@ -63,7 +63,7 @@ Clone your repository, download your clone locally, and start updating your snap
       * This updates **the main version** of your snap.
 
         ```shell
-        sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml
+        sed -i 's/^\(version: \).*$/\1'"\"$VERSION\""'/' snap/snapcraft.yaml
         ```
 
       * This updates the **`source-tag`** property of the `nv-codec-headers` part.
