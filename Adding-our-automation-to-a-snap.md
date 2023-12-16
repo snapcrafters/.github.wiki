@@ -29,7 +29,7 @@ Clone your repository, download your clone locally, and start updating your snap
 
         ```shell
         URL="https://api.github.com/repos/signalapp/Signal-Desktop/releases"
-        VERSION=$(curl -sL ${URL} |  jq .[].tag_name -r | grep -v beta | sort -r | head -n 1)
+        VERSION=$(curl -sL ${URL} |  jq .[].tag_name -r | grep -v beta | sort -r | head -n 1  | tr -d 'v')
         ```
 
       * Get the latest version of dav1d from a **GitLab Release**:
