@@ -47,7 +47,35 @@ Permissions and security for GitHub actions and Secrets is quite difficult to ge
 
 These permissions are hard to get right, and GitHub actions has already had a number of vulnerabilities in its lifetime. We want to avoid such a vulnerability giving people access to our large userbase.
 
-## [GitHub] Environments
+## [GitHub] Environments - Automated Setup
+
+The process below for creating secrets and environments is somewhat arduous and prone to error. To automate this process, we created [tokenator](https://github.com/snapcrafters/tokenator).
+
+### [Github] Renewing tokens with Tokenator
+
+In order to just renew tokens without making any changes to configuration, checkout the [tokenator](https://github.com/snapcrafters/tokenator) repository, ensure that the dotenv file is setup as per the README file, then run:
+
+```bash
+go run .
+```
+
+Tokenator will then run through each repository issuing new credentials. To renew for a single repository (`sublime-text` in the example below), try:
+
+```bash
+go run . -r sublime-text
+```
+
+### [Github] Adding credentials to a repo for the first time
+
+To add credentials to a new repo for the first time, again begin by checking out [tokenator](https://github.com/snapcrafters/tokenator). Next adjust the `tokenator.yaml` file, adding the details of the repository.
+
+Once complete, issue credentials like so:
+
+```bash
+go run . -r <repo-name>
+```
+
+## [GitHub] Environments - Manual Setup
 
 The secrets used by the GitHub actions are stored in an Environment, in order to add a second layer of protection.
 
