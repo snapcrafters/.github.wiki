@@ -20,7 +20,7 @@ Add the following users and teams to the repository. **All other users and teams
 | `reviewers`          | Write      |
 | `snapcrafters-bot`   | Write      |
 
-## [GitHub] Environments - Automated Setup
+## [GitHub] Automated Setup
 
 The process below for creating secrets and environments is somewhat arduous and prone to error. To automate this process, we created [tokenator](https://github.com/snapcrafters/tokenator). Tokenator takes care of creating branch protection rules, environments and populating those environments with secrets.
 
@@ -48,8 +48,9 @@ Once complete, issue credentials like so:
 go run . -r <repo-name>
 ```
 
+## [Github] Manual Setup
 
-## [GitHub] Branches (Branch protection rules)
+### [GitHub] Branches (Branch protection rules)
 
 Create a branch protection rule applying to all branches.
 
@@ -76,7 +77,7 @@ Permissions and security for GitHub actions and Secrets is quite difficult to ge
 
 These permissions are hard to get right, and GitHub actions has already had a number of vulnerabilities in its lifetime. We want to avoid such a vulnerability giving people access to our large userbase.
 
-## [GitHub] Environments - Manual Setup
+### [GitHub] Environments - Manual Setup
 
 The secrets used by the GitHub actions are stored in an Environment, in order to add a second layer of protection.
 
