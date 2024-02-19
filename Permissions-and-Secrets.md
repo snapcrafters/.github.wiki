@@ -20,6 +20,35 @@ Add the following users and teams to the repository. **All other users and teams
 | `reviewers`          | Write      |
 | `snapcrafters-bot`   | Write      |
 
+## [GitHub] Environments - Automated Setup
+
+The process below for creating secrets and environments is somewhat arduous and prone to error. To automate this process, we created [tokenator](https://github.com/snapcrafters/tokenator). Tokenator takes care of creating branch protection rules, environments and populating those environments with secrets.
+
+### [Github] Renewing tokens with Tokenator
+
+In order to just renew tokens without making any changes to configuration, checkout the [tokenator](https://github.com/snapcrafters/tokenator) repository, ensure that the dotenv file is setup as per the README file, then run:
+
+```bash
+go run .
+```
+
+Tokenator will then run through each repository issuing new credentials. To renew for a single repository (`sublime-text` in the example below), try:
+
+```bash
+go run . -r sublime-text
+```
+
+### [Github] Adding credentials to a repo for the first time
+
+To add credentials to a new repo for the first time, again begin by checking out [tokenator](https://github.com/snapcrafters/tokenator). Next adjust the `tokenator.yaml` file, adding the details of the repository.
+
+Once complete, issue credentials like so:
+
+```bash
+go run . -r <repo-name>
+```
+
+
 ## [GitHub] Branches (Branch protection rules)
 
 Create a branch protection rule applying to all branches.
@@ -46,34 +75,6 @@ Permissions and security for GitHub actions and Secrets is quite difficult to ge
 * having a large and diverse group of people with write access to all repos
 
 These permissions are hard to get right, and GitHub actions has already had a number of vulnerabilities in its lifetime. We want to avoid such a vulnerability giving people access to our large userbase.
-
-## [GitHub] Environments - Automated Setup
-
-The process below for creating secrets and environments is somewhat arduous and prone to error. To automate this process, we created [tokenator](https://github.com/snapcrafters/tokenator).
-
-### [Github] Renewing tokens with Tokenator
-
-In order to just renew tokens without making any changes to configuration, checkout the [tokenator](https://github.com/snapcrafters/tokenator) repository, ensure that the dotenv file is setup as per the README file, then run:
-
-```bash
-go run .
-```
-
-Tokenator will then run through each repository issuing new credentials. To renew for a single repository (`sublime-text` in the example below), try:
-
-```bash
-go run . -r sublime-text
-```
-
-### [Github] Adding credentials to a repo for the first time
-
-To add credentials to a new repo for the first time, again begin by checking out [tokenator](https://github.com/snapcrafters/tokenator). Next adjust the `tokenator.yaml` file, adding the details of the repository.
-
-Once complete, issue credentials like so:
-
-```bash
-go run . -r <repo-name>
-```
 
 ## [GitHub] Environments - Manual Setup
 
