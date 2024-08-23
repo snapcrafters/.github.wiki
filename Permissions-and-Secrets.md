@@ -63,7 +63,7 @@ Set the following permissions on that rule.
   * :ballot_box_with_check: Dismiss stale pull request approvals when new commits are pushed
   * :ballot_box_with_check: Allow specified actors to bypass required pull requests
     * `snapcrafters-bot`
-* :ballot_box_with_check: Restrict who can push to matchin branches
+* :ballot_box_with_check: Restrict who can push to matching branches
   * :ballot_box_with_check: Restrict pushed that create matching branches
   * People, teams or apps with push access
     * `snapcrafters-bot`
