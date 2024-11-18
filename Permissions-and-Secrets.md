@@ -97,8 +97,11 @@ It has four secrets:
 * `LP_BUILD_SECRET` is a Launchpad token that can be used to build snaps on Launchpad. You generate this by running `snapcraft remote-build` on your local machine, login using the `snapcrafters-bot` account, and copy the token with the following command.
 
   ```shell
-  cat ~/.local/share/snapcraft/provider/launchpad/credentials
+  # replace newlines with '\n'
+  awk '{printf "%s\\n", $0}' ~/.local/share/snapcraft/launchpad-credentials
   ```
+
+  For Snapcraft versions 8.2.0 and earlier, the credentials are stored as `~/.local/share/snapcraft/provider/launchpad/credentials`.
 
 * `SNAP_STORE_CANDIDATE` is a Snap Store token that is only allowed to push a snap to the `candidate` channel. You can generate it with the following command.
 
